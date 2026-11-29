@@ -1,4 +1,4 @@
-﻿Feature: AdditionalUriContent
+Feature: AdditionalUriContent
 
 Scenario: Digital Link with non-GS1 key-value pairs
 	Given the following AIs:
@@ -816,7 +816,7 @@ Scenario: Digital Link from invalid (check digit) element string
 	Given the following element string: "(01)05412345000012(10)ABC123(17)290331"
 	When I translate the element string to a Digital Link
     Then an exception with message "The value 05412345000012 is invalid for AI 01." is thrown
-	And an exception with message "The value 05412345000012 has an invalid checksum." is thrown
+	And an exception with message "The value 05412345000012 for GTIN has an invalid check digit." is thrown
 	And an exception with message "The barcode contains invalid or unrecognised data." is thrown
 
 Scenario: Digital Link from invalid (disallowed character) element string
@@ -824,7 +824,7 @@ Scenario: Digital Link from invalid (disallowed character) element string
 	When I translate the element string to a Digital Link
     Then an exception with message "The value 0541234B000013 is invalid for AI 01." is thrown
 	And an exception with message "The value 0541234B000013 does not match the specified pattern for the data element." is thrown
-	And an exception with message "The value 0541234B000013 has an invalid checksum." is thrown
+	And an exception with message "The value 0541234B000013 for GTIN has an invalid check digit." is thrown
 	And an exception with message "The barcode contains invalid or unrecognised data." is thrown
 
 Scenario: Digital Link from invalid (invalid date) element string
@@ -853,7 +853,7 @@ Scenario: Digital Link from invalid data (check digit)
 		| 17 | 290331         |
 	When I build a GS1 Digital Link
     Then an exception with message "The value 05412345000012 is invalid for AI 01." is thrown
-    And an exception with message "The value 05412345000012 has an invalid checksum." is thrown
+    And an exception with message "The value 05412345000012 for GTIN has an invalid check digit." is thrown
     And an exception with message "The barcode contains invalid or unrecognised data." is thrown
 
 Scenario: Digital Link from invalid data (no AI)

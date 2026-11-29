@@ -17,9 +17,9 @@
 	<PackageReadmeFile>README.md</PackageReadmeFile>
 	<PackageTags>gs1;digital;links;ai;uri;toolkit;compression;</PackageTags>
 	<PackageReleaseNotes>
-		1) Fixed bug affecting verification of compressed Digital Links, and updated tests accordingly.
-		1) Fixed issue that could introduce a dangling ampersand at the end of a query string.
-		2) Updated to use the latest version of the Solidsoft.Reply.Parsers.HighCapacityAidc library. This ensures complete support for 2025 updates to GS1 General Specifications.
+		1) Fixed bug that omitted  he converter silently omitted additional identifiers and qualifiers that were not applicable to the selected primary identifier’s URI path, including AI 10 with AI 00 and AI 8004 with AI 01. These AIs are now preserved as query parameters and retained when converting back to element strings. affecting verification of compressed Digital Links, and updated tests accordinglythat omitted  he converter silently omitted additional identifiers and qualifiers that were not applicable to the selected primary identifier’s URI path, including AI 10 with AI 00 and AI 8004 with AI 01. These AIs are now preserved as query parameters and retained when converting back to element strings.are..
+		2) Fixed bug trelated bug that  a compresionpartial - bug he converter silently omitted additional identifiers and qualifiers that were not applicable to the selected primary identifier’s URI path, including AI 10 with AI 00 and AI 8004 with AI 01. These AIs are now preserved as query parameters and retained when converting back to element strings.. so secondary identifiers enter the compressed payload without displacing the visible primary identifier. ASnow
+		3) Updated to use the latest version of the Solidsoft.Reply.Parsers.HighCapacityAidc library. NB. The library depends on an updated version of the Solidsoft.Reply.Parsers.Gs1Ai library (v2.0.0) which contains minor breaking changes.
 	</PackageReleaseNotes>
 	<Description>
 		A toolkit library for translating between GS1 element strings and GS1 Digital Link URIs. This library is a .NET port of the GS1 Digital Link Toolkit, and specifically of the GS1 Digital Link Compression Prototype. It is not formally related to the GS1 Digital Link Toolkit. However, it provides equivalent functionality, including the ability to compress and decompress GS1 Digital Links and to translate between URIs, Element String and data representations. In addition, it implements a more streamlined API, additional validations and better support for handling additional query string content and fragments.
@@ -28,7 +28,7 @@
 		--------------
 		$(PackageReleaseNotes)
 	</Description>
-	<Version>1.1.4</Version>
+	<Version>1.1.6</Version>
 	<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 	<NeutralLanguage>en</NeutralLanguage>
 	<PublishRepositoryUrl>true</PublishRepositoryUrl>
@@ -55,17 +55,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.1" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0">
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Solidsoft.Reply.Parsers.HighCapacityAidc" Version="1.0.13" />
-    <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
+    <PackageReference Include="Solidsoft.Reply.Parsers.HighCapacityAidc" Version="1.0.22" />
+    <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.1" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>

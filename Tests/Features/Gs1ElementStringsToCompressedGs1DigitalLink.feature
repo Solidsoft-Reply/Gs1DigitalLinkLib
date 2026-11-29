@@ -1,4 +1,4 @@
-﻿Feature: Gs1ElementStringsToCompressedGs1DigitalLink
+Feature: Gs1ElementStringsToCompressedGs1DigitalLink
   As a developer
   I want to verify that the ExtractFromGs1ElementStrings method correctly parses GS1 element strings
   So that I can ensure its reliability and correctness
@@ -902,9 +902,9 @@ Scenario Outline: Create compressed Digital Links for GS1 element string for med
       | 1729033101054123450000132172292641703<GS>10ABC123     | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DZCFw1Porpw |
       | 17290331010541234500001310ABC123                      | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DY          |
       | 172903312172292641703<GS>10ABC123<GS>0105412345000013 | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DZCFw1Porpw |
-      | 2172292641703<GS>010541234500001317290331<GS>10ABC123 | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DZCFw1Porpw |
-      | 010541234500001317290331<GS>10ABC123                  | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DY          |
-      | 10ABC123<GS>010541234500001317290331<GS>2172292641703 | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DZCFw1Porpw |
+      | 2172292641703<GS>01054123450000131729033110ABC123     | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DZCFw1Porpw |
+      | 01054123450000131729033110ABC123                      | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DY          |
+      | 10ABC123<GS>0105412345000013172903312172292641703     | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DZCFw1Porpw |
       | 010541234500001310ABC123<GS>17290331                  | https://id.gs1.org/AQnYUc1gmiCNV4JGLo3DY          |
 
 Scenario Outline: Create partially compressed Digital Links for bracketed GS1 element string for medicine pack batch and unique identifiers.
@@ -950,26 +950,26 @@ Scenario Outline: Create partially compressed Digital Links for GS1 element stri
       | 1729033110ABC123<GS>0105412345000013                  | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
       | 2172292641703<GS>10ABC123<GS>172903310105412345000013 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 01054123450000132172292641703<GS>1729033110ABC123     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 010541234500001317290331<GS>10ABC123                  | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
+      | 01054123450000131729033110ABC123                      | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
       | 2172292641703<GS>010541234500001310ABC123<GS>17290331 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>172903310105412345000013                  | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
       | 172903312172292641703<GS>010541234500001310ABC123     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 1729033110ABC123<GS>2172292641703<GS>0105412345000013 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 172903310105412345000013<GS>10ABC123                  | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
+      | 17290331010541234500001310ABC123                      | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
       | 10ABC123<GS>010541234500001317290331                  | https://id.gs1.org/01/05412345000013/EEarwSMXRuGw          |
-      | 10ABC123<GS>010541234500001317290331<GS>2172292641703 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 172903310105412345000013<GS>10ABC123<GS>2172292641703 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 10ABC123<GS>0105412345000013172903312172292641703     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 17290331010541234500001310ABC123<GS>2172292641703     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>172903312172292641703<GS>0105412345000013 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 2172292641703<GS>1729033110ABC123<GS>0105412345000013 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>2172292641703<GS>172903310105412345000013 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 172903310105412345000013<GS>2172292641703<GS>10ABC123 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 1729033101054123450000132172292641703<GS>10ABC123     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 172903312172292641703<GS>10ABC123<GS>0105412345000013 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 1729033110ABC123<GS>01054123450000132172292641703     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 2172292641703<GS>17290331010541234500001310ABC123     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>01054123450000132172292641703<GS>17290331 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 2172292641703<GS>10ABC123<GS>010541234500001317290331 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>1729033101054123450000132172292641703     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 2172292641703<GS>010541234500001317290331<GS>10ABC123 | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 2172292641703<GS>01054123450000131729033110ABC123     | https://id.gs1.org/01/05412345000013/EEarwSMXRuGyELhqfRXTg |
 
 Scenario Outline: Create partially compressed Digital Links with short text for bracketed GS1 element string for medicine pack batch and unique identifiers.
     Given I want to create a compressed Digital Link for the bracketed GS1 element string "<elementString>"
@@ -1010,15 +1010,15 @@ Scenario Outline: Create partially compressed Digital Links with short text for 
 
     Examples:
       | elementString                                         | digitalLink                                                  |
-      | 2172292641703<GS>010541234500001317290331<GS>10ABC123 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 2172292641703<GS>01054123450000131729033110ABC123     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 2172292641703<GS>10ABC123<GS>172903310105412345000013 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 172903310105412345000013<GS>2172292641703<GS>10ABC123 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 10ABC123<GS>010541234500001317290331<GS>2172292641703 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 172903310105412345000013<GS>10ABC123<GS>2172292641703 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 1729033101054123450000132172292641703<GS>10ABC123     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 10ABC123<GS>0105412345000013172903312172292641703     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
+      | 17290331010541234500001310ABC123<GS>2172292641703     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>2172292641703<GS>172903310105412345000013 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 172903312172292641703<GS>10ABC123<GS>0105412345000013 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 2172292641703<GS>010541234500001310ABC123<GS>17290331 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 172903310105412345000013<GS>10ABC123                  | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
+      | 17290331010541234500001310ABC123                      | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
       | 010541234500001310ABC123<GS>17290331                  | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
       | 172903312172292641703<GS>010541234500001310ABC123     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 1729033110ABC123<GS>0105412345000013                  | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
@@ -1030,7 +1030,7 @@ Scenario Outline: Create partially compressed Digital Links with short text for 
       | 10ABC123<GS>172903310105412345000013                  | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
       | 01054123450000132172292641703<GS>1729033110ABC123     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 10ABC123<GS>1729033101054123450000132172292641703     | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
-      | 010541234500001317290331<GS>10ABC123                  | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
+      | 01054123450000131729033110ABC123                      | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
       | 10ABC123<GS>010541234500001317290331                  | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGw          |
       | 10ABC123<GS>172903312172292641703<GS>0105412345000013 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |
       | 2172292641703<GS>1729033110ABC123<GS>0105412345000013 | https://id.gs1.org/gtin/05412345000013/EEarwSMXRuGyELhqfRXTg |

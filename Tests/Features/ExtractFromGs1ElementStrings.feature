@@ -1,4 +1,4 @@
-﻿Feature: ExtractFromGs1ElementStrings
+Feature: ExtractFromGs1ElementStrings
   As a developer
   I want to verify that the ExtractFromGs1ElementStrings method correctly parses GS1 an element string
   So that I can ensure its reliability and correctness
@@ -17,7 +17,7 @@
       | (01)05412345000013(3103)000189(3923)2172(10)ABC123 | 01  | 05412345000013 | 3103 | 000189 | 3923 | 2172   |
       | (02)12345678901231(37)24(21)1234                   | 02  | 12345678901231 | 37   | 24     | 21   | 1234   |
 
-  Scenario Outline: Parse valid unbracketed GS1 an element string
+  Scenario Outline: Parse valid unbracketed GS1 element string
     Given I have an unbracketed GS1 element string "<elementString>"
     When I extract AIs and values
     Then the data should contain:
@@ -29,7 +29,7 @@
     Examples:
       | elementString                                  | AI1  | Value1         | AI2  | Value2         | AI3 | Value3 |
       | 0105412345000013310300018939232172<GS>10ABC123 | 01   | 05412345000013 | 3103 | 000189         | 10  | ABC123 |
-      | 31030001890105412345000013<GS>10XYZ            | 3103 | 000189         | 01   | 05412345000013 | 10  | XYZ    |
+      | 3103000189010541234500001310XYZ                | 3103 | 000189         | 01   | 05412345000013 | 10  | XYZ    |
 
   Scenario: Parse GS1 element string with symbology identifiers
     Given I have a GS1 element string with symbology identifier "<elementString>"

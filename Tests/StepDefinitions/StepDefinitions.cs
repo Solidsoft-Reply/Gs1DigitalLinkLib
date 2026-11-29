@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using Solidsoft.Reply.Gs1DigitalLinkLib.Internal;
 using Solidsoft.Reply.Gs1DigitalLinkLib;
 
