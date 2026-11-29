@@ -1962,10 +1962,18 @@ public static partial class Gs1DigitalLinkConvert {
                     keysToRemove.Add(key);
                 }
             }
-        }
 
         foreach (var key in keysToRemove) {
             gs1Pairs.Remove(key);
+        }
+
+        // If there are multiple primary identifiers, we need to determine which one is the primary identifier and order the dictionary accordingly.
+        if (gs1Pairs.Keys.Count(_aiMaps.Identifiers.Contains) > 1) {
+            var primaryIdentifier = pathCandidates.Keys
+                .Select(key => _shortNameToNumeric.TryGetValue(key, out var numericKey) ? numericKey : key)
+                .First(_aiMaps.Identifiers.Contains);
+            gs1Pairs = gs1Pairs.Where(pair => pair.Key == primaryIdentifier)
+                .Concat(gs1Pairs.Where(pair => pair.Key != primaryIdentifier)).ToDictionary();
         }
 
         return gs1Pairs;
