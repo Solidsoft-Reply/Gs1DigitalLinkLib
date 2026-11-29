@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
 // <copyright file="Gs1DigitalLinkConvert.cs" company="Solidsoft Reply Ltd.">
 // Copyright © 2025 Solidsoft Reply Ltd. All rights reserved.
 //
@@ -1956,18 +1956,18 @@ public static partial class Gs1DigitalLinkConvert {
 
                 if (_shortNameToNumeric.TryGetValue(key, out string? numkey)) {
                     gs1Pairs[numkey] = gs1Pairs[key];
-                    keysToRemove.Add(key);
                 }
-                else {
-                    keysToRemove.Add(key);
-                }
+
+                keysToRemove.Add(key);
             }
+        }
 
         foreach (var key in keysToRemove) {
             gs1Pairs.Remove(key);
         }
 
-        // If there are multiple primary identifiers, we need to determine which one is the primary identifier and order the dictionary accordingly.
+        // If there are multiple primary identifiers, we need to determine which one is the primary
+        // identifier and order the dictionary accordingly.
         if (gs1Pairs.Keys.Count(_aiMaps.Identifiers.Contains) > 1) {
             var primaryIdentifier = pathCandidates.Keys
                 .Select(key => _shortNameToNumeric.TryGetValue(key, out var numericKey) ? numericKey : key)
@@ -2471,6 +2471,17 @@ public static partial class Gs1DigitalLinkConvert {
             var apiCall = string.Format(Resources.Errors.ErrorMsgPart0Param1, methodName, paramName);
             throw ConversionExtensionMethods.LogAndReturnException(Resources.Errors.ErrorTypeInvalidGs1ApplicationIdentifier, apiCall, exceptionsMessage.ToString(), logger: logger ?? Logger);
         }
+
+        if (identifiers.Count > 0) {
+            _aiQualifiers.TryGetValue(identifiers[0], out var qualifiersForPrimary);
+            var queryQualifiers = qualifiers.Where(ai => !(qualifiersForPrimary?.Contains(ai) ?? false)).ToList();
+
+            // Identifiers and qualifiers not used in the primary identifier's path remain query attributes.
+            attributes.AddRange(queryQualifiers);
+            attributes.AddRange(identifiers.Skip(1));
+            qualifiers.RemoveAll(queryQualifiers.Contains);
+            identifiers.RemoveRange(1, identifiers.Count - 1);
+        }
     }
 
     /// <summary>
@@ -2665,7 +2676,7 @@ public static partial class Gs1DigitalLinkConvert {
         // if there are any data attributes, we need to add these to the query string
         if (attributes.Count > 0) {
             foreach (var a in attributes) {
-                if (useShortNames) {
+                if (useShortNames && _aiMaps.DataAttributes.Contains(a)) {
                     if (_aiShortNames.TryGetValue(a, out string? shortName)) {
                         queryStringArray.Add(shortName + "=" + gs1DigitalLinkData[a].PercentEncode());
                     }
@@ -2937,12 +2948,21 @@ public static partial class Gs1DigitalLinkConvert {
                 ? gs1primaryKey.PadAiValue(gs1primaryKeyValue)
                 : gs1primaryKeyValue;
 
-            if (_regexAllNum.IsMatch(gs1primaryKey)) {
-                objGs1.gs1DigitalLinkData[gs1primaryKey] = gs1primaryKeyValue;
+            if (!_regexAllNum.IsMatch(gs1primaryKey) && _shortNameToNumeric.TryGetValue(gs1primaryKey, out string? value)) {
+                gs1primaryKey = value;
             }
-            else {
-                if (_shortNameToNumeric.TryGetValue(gs1primaryKey, out string? value)) {
-                    objGs1.gs1DigitalLinkData[value] = gs1primaryKeyValue;
+
+            if (_regexAllNum.IsMatch(gs1primaryKey)) {
+                if (objGs1.gs1DigitalLinkData.Keys.Any(_aiMaps.Identifiers.Contains)) {
+                    var primaryData = new Dictionary<string, string> { [gs1primaryKey] = gs1primaryKeyValue };
+                    foreach (var pair in objGs1.gs1DigitalLinkData) {
+                        primaryData.TryAdd(pair.Key, pair.Value);
+                    }
+
+                    objGs1.gs1DigitalLinkData = primaryData;
+                }
+                else {
+                    objGs1.gs1DigitalLinkData[gs1primaryKey] = gs1primaryKeyValue;
                 }
             }
         }
@@ -3491,7 +3511,7 @@ public static partial class Gs1DigitalLinkConvert {
         Dictionary<string, string> nonIDarray = [];
 
         foreach (var key in gs1DigitalLinkData.Keys) {
-            if (_aiMaps.Identifiers.Contains(key)) {
+            if (idArray.Count == 0 && _aiMaps.Identifiers.Contains(key)) {
                 idArray[key] = gs1DigitalLinkData[key];
             }
             else {

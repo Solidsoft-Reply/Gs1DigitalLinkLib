@@ -1,4 +1,4 @@
-﻿Feature: Gs1ElementStringsToGs1DigitalLink
+Feature: Gs1ElementStringsToGs1DigitalLink
   As a developer
   I want to verify that the ExtractFromGs1ElementStrings method correctly parses GS1 element strings
   So that I can ensure its reliability and correctness
@@ -142,6 +142,8 @@
       | (10)ABC123(21)72292641703(22)AJY3095721P49(8006)054123450000130201 | https://id.gs1.org/8006/054123450000130201/22/AJY3095721P49/10/ABC123/21/72292641703 |
       | (10)ABC123(21)72292641703(01)05412345000013(22)AJY3095721P49       | https://id.gs1.org/01/05412345000013/22/AJY3095721P49/10/ABC123/21/72292641703       |
       | (10)ABC123(22)AJY3095721P49(8006)054123450000130201(21)72292641703 | https://id.gs1.org/8006/054123450000130201/22/AJY3095721P49/10/ABC123/21/72292641703 |
+      | (00)195201234567891232(02)09520123456788(37)25(10)ABC123           | https://id.gs1.org/00/195201234567891232?02=09520123456788&37=25&10=ABC123           |
+      | (01)09520123456788(8004)9520614141234567                           | https://id.gs1.org/01/09520123456788?8004=9520614141234567                           |
 
   Scenario Outline: Parse valid GS1 element string for each combination of keys and qualifiers.
     Given I want to create a Digital Link for the GS1 element string "<elementString>"
@@ -282,6 +284,8 @@
       | 10ABC123<gs>2172292641703<gs>22AJY3095721P49<gs>8006054123450000130201 | https://id.gs1.org/8006/054123450000130201/22/AJY3095721P49/10/ABC123/21/72292641703 |
       | 10ABC123<gs>2172292641703<gs>010541234500001322AJY3095721P49           | https://id.gs1.org/01/05412345000013/22/AJY3095721P49/10/ABC123/21/72292641703       |
       | 10ABC123<gs>22AJY3095721P49<gs>8006054123450000130201<gs>2172292641703 | https://id.gs1.org/8006/054123450000130201/22/AJY3095721P49/10/ABC123/21/72292641703 |
+      | 0019520123456789123202095201234567883725<gs>10ABC123                   | https://id.gs1.org/00/195201234567891232?02=09520123456788&37=25&10=ABC123           |
+      | 010952012345678880049520614141234567                                   | https://id.gs1.org/01/09520123456788?8004=9520614141234567                           |
 
 Scenario Outline: Parse valid bracketed GS1 element string with short names for each combination of keys and qualifiers.
     Given I want to create a Digital Link for the bracketed GS1 element string "<elementString>"
@@ -422,6 +426,8 @@ Scenario Outline: Parse valid bracketed GS1 element string with short names for 
       | (8006)054123450000130201(22)AJY3095721P49(21)72292641703(10)ABC123 | https://id.gs1.org/itip/054123450000130201/cpv/AJY3095721P49/lot/ABC123/ser/72292641703 |
       | (10)ABC123(01)05412345000013(21)72292641703(22)AJY3095721P49       | https://id.gs1.org/gtin/05412345000013/cpv/AJY3095721P49/lot/ABC123/ser/72292641703     |
       | (412)5060917510004                                                 | https://id.gs1.org/purchasedFrom/5060917510004                                          |
+      | (00)195201234567891232(02)09520123456788(37)25(10)ABC123           | https://id.gs1.org/sscc/195201234567891232?02=09520123456788&37=25&10=ABC123           |
+      | (01)09520123456788(8004)9520614141234567                           | https://id.gs1.org/gtin/09520123456788?8004=9520614141234567                           |
 
 Scenario Outline: Parse valid GS1 element string with short names for each combination of keys and qualifiers.
     Given I want to create a Digital Link for the GS1 element string "<elementString>"
@@ -562,6 +568,8 @@ Scenario Outline: Parse valid GS1 element string with short names for each combi
       | 8006054123450000130201<gs>22AJY3095721P49<gs>2172292641703<gs>10ABC123 | https://id.gs1.org/itip/054123450000130201/cpv/AJY3095721P49/lot/ABC123/ser/72292641703 |
       | 10ABC123<gs>01054123450000132172292641703<gs>22AJY3095721P49           | https://id.gs1.org/gtin/05412345000013/cpv/AJY3095721P49/lot/ABC123/ser/72292641703     |
       | 4125060917510004                                                       | https://id.gs1.org/purchasedFrom/5060917510004                                          |
+      | 0019520123456789123202095201234567883725<gs>10ABC123                   | https://id.gs1.org/sscc/195201234567891232?02=09520123456788&37=25&10=ABC123           |
+      | 010952012345678880049520614141234567                                   | https://id.gs1.org/gtin/09520123456788?8004=9520614141234567                           |
 
 Scenario Outline: Parse valid bracketed GS1 element string for medicine pack batch and unique identifiers.
     Given I want to create a Digital Link for the bracketed GS1 element string "<elementString>"

@@ -95,7 +95,7 @@ namespace Gs1DigitalLinkToolkitTests.Features
         [Xunit.SkippableTheoryAttribute(DisplayName="Decompress a compressed Digital Link")]
         [Xunit.TraitAttribute("FeatureTitle", "DecompressGs1DigitalLink")]
         [Xunit.TraitAttribute("Description", "Decompress a compressed Digital Link")]
-        [Xunit.InlineDataAttribute("https://id.gs1.org/I1j3FSNWcOGeFywaR5CZmSmWQ9a1EOwA", "https://id.gs1.org/253/3060077601309", new string[0])]
+        [Xunit.InlineDataAttribute("https://id.gs1.org/I1j3FSNWcOGeFywaR5CZmSmWQ9a1EOwA", "https://id.gs1.org/253/3060077601309?235=8TFV883a904GH%263", new string[0])]
         [Xunit.InlineDataAttribute("https://id.gs1.org/AN2yxDhfaiaw", "https://id.gs1.org/00/998440410914660971", new string[0])]
         [Xunit.InlineDataAttribute("https://id.gs1.org/AQnYUc1gmg", "https://id.gs1.org/01/05412345000013", new string[0])]
         [Xunit.InlineDataAttribute("https://id.gs1.org/AQnYUc1gmiCNV4JG", "https://id.gs1.org/01/05412345000013/10/ABC123", new string[0])]
@@ -164,7 +164,7 @@ this.ScenarioInitialize(scenarioInfo);
     await testRunner.WhenAsync("I decompress the compressed Digital Link", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 8
-    await testRunner.ThenAsync(string.Format("the decompressed Digital Link should be \"{0}\"", expectedDigitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+ await testRunner.ThenAsync(string.Format("the decompressed Digital Link should be \"{0}\"", expectedDigitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

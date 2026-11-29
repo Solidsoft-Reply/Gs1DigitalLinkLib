@@ -115,7 +115,12 @@ N.B. the ToGs1DigitalLinkData() extension method first attempts to interpret a s
 
 ## Translate a GS1 element string to a GS1 Digital Link
 
-The method **FromGs1ElementStringToDigitalLink()**, or the equivalent extension method **ToGs1DigitalLink()**, converts a **GS1ElementString** object or string to a **GS1DigitalLink** object. The method is overloaded and takes the following parameters:
+The method **FromGs1ElementStringToDigitalLink()**, or the equivalent extension method **ToGs1DigitalLink()**, converts a **GS1ElementString** object or string to a **GS1DigitalLink** object. The first key identifier in the input is used as the primary identifier in the URI path. Only qualifiers supported by that primary identifier are placed in the path; other qualifiers and additional key identifiers are preserved as numeric query parameters, including when using legacy short-name paths. For example:
+
+* `(00)195201234567891232(02)09520123456788(37)25(10)ABC123` becomes `https://g.be/00/195201234567891232?02=09520123456788&37=25&10=ABC123` when `uriStem` is `https://g.be`.
+* `(01)09520123456788(8004)9520614141234567` becomes `https://g.be/01/09520123456788?8004=9520614141234567` with the same stem.
+
+The method is overloaded and takes the following parameters:
 
 * **elementString** [Gs1ElementString], or **gs1ElementString** [string]
 

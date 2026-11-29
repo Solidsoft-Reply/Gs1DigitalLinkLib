@@ -255,6 +255,8 @@ namespace Gs1DigitalLinkToolkitTests.Features
         [Xunit.InlineDataAttribute("(10)ABC123(21)72292641703(01)05412345000013(22)AJY3095721P49", "https://id.gs1.org/01/05412345000013/22/AJY3095721P49/10/ABC123/21/72292641703", new string[0])]
         [Xunit.InlineDataAttribute("(10)ABC123(22)AJY3095721P49(8006)054123450000130201(21)72292641703", "https://id.gs1.org/8006/054123450000130201/22/AJY3095721P49/10/ABC123/21/72292641" +
             "703", new string[0])]
+        [Xunit.InlineDataAttribute("(00)195201234567891232(02)09520123456788(37)25(10)ABC123", "https://id.gs1.org/00/195201234567891232?02=09520123456788&37=25&10=ABC123", new string[0])]
+        [Xunit.InlineDataAttribute("(01)09520123456788(8004)9520614141234567", "https://id.gs1.org/01/09520123456788?8004=9520614141234567", new string[0])]
         public async System.Threading.Tasks.Task ParseValidBracketedGS1ElementStringForEachCombinationOfKeysAndQualifiers_(string elementString, string digitalLink, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;
@@ -445,6 +447,8 @@ namespace Gs1DigitalLinkToolkitTests.Features
         [Xunit.InlineDataAttribute("10ABC123<gs>2172292641703<gs>010541234500001322AJY3095721P49", "https://id.gs1.org/01/05412345000013/22/AJY3095721P49/10/ABC123/21/72292641703", new string[0])]
         [Xunit.InlineDataAttribute("10ABC123<gs>22AJY3095721P49<gs>8006054123450000130201<gs>2172292641703", "https://id.gs1.org/8006/054123450000130201/22/AJY3095721P49/10/ABC123/21/72292641" +
             "703", new string[0])]
+        [Xunit.InlineDataAttribute("0019520123456789123202095201234567883725<gs>10ABC123", "https://id.gs1.org/00/195201234567891232?02=09520123456788&37=25&10=ABC123", new string[0])]
+        [Xunit.InlineDataAttribute("010952012345678880049520614141234567", "https://id.gs1.org/01/09520123456788?8004=9520614141234567", new string[0])]
         public async System.Threading.Tasks.Task ParseValidGS1ElementStringForEachCombinationOfKeysAndQualifiers_(string elementString, string digitalLink, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;
@@ -452,7 +456,7 @@ namespace Gs1DigitalLinkToolkitTests.Features
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string for each combination of keys and qualifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 146
+#line 148
   this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -462,13 +466,13 @@ namespace Gs1DigitalLinkToolkitTests.Features
             else
             {
                 await this.ScenarioStartAsync();
-#line 147
+#line 149
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 148
+#line 150
     await testRunner.WhenAsync("I translate the element string to a Digital Link", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 149
+#line 151
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -660,6 +664,8 @@ namespace Gs1DigitalLinkToolkitTests.Features
         [Xunit.InlineDataAttribute("(10)ABC123(01)05412345000013(21)72292641703(22)AJY3095721P49", "https://id.gs1.org/gtin/05412345000013/cpv/AJY3095721P49/lot/ABC123/ser/722926417" +
             "03", new string[0])]
         [Xunit.InlineDataAttribute("(412)5060917510004", "https://id.gs1.org/purchasedFrom/5060917510004", new string[0])]
+        [Xunit.InlineDataAttribute("(00)195201234567891232(02)09520123456788(37)25(10)ABC123", "https://id.gs1.org/sscc/195201234567891232?02=09520123456788&37=25&10=ABC123", new string[0])]
+        [Xunit.InlineDataAttribute("(01)09520123456788(8004)9520614141234567", "https://id.gs1.org/gtin/09520123456788?8004=9520614141234567", new string[0])]
         public async System.Threading.Tasks.Task ParseValidBracketedGS1ElementStringWithShortNamesForEachCombinationOfKeysAndQualifiers_(string elementString, string digitalLink, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;
@@ -668,7 +674,7 @@ namespace Gs1DigitalLinkToolkitTests.Features
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string with short names for each combination of" +
                     " keys and qualifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 286
+#line 290
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -678,13 +684,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 287
+#line 291
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 288
+#line 292
     await testRunner.WhenAsync("I translate the bracketed element string to a Digital Link with short text", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 289
+#line 293
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -876,6 +882,8 @@ this.ScenarioInitialize(scenarioInfo);
         [Xunit.InlineDataAttribute("10ABC123<gs>01054123450000132172292641703<gs>22AJY3095721P49", "https://id.gs1.org/gtin/05412345000013/cpv/AJY3095721P49/lot/ABC123/ser/722926417" +
             "03", new string[0])]
         [Xunit.InlineDataAttribute("4125060917510004", "https://id.gs1.org/purchasedFrom/5060917510004", new string[0])]
+        [Xunit.InlineDataAttribute("0019520123456789123202095201234567883725<gs>10ABC123", "https://id.gs1.org/sscc/195201234567891232?02=09520123456788&37=25&10=ABC123", new string[0])]
+        [Xunit.InlineDataAttribute("010952012345678880049520614141234567", "https://id.gs1.org/gtin/09520123456788?8004=9520614141234567", new string[0])]
         public async System.Threading.Tasks.Task ParseValidGS1ElementStringWithShortNamesForEachCombinationOfKeysAndQualifiers_(string elementString, string digitalLink, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;
@@ -884,7 +892,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string with short names for each combination of keys and " +
                     "qualifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 426
+#line 432
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -894,13 +902,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 427
+#line 433
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 428
+#line 434
     await testRunner.WhenAsync("I translate the element string to a Digital Link with short text", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 429
+#line 435
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -944,7 +952,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string for medicine pack batch and unique ident" +
                     "ifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 566
+#line 574
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -954,13 +962,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 567
+#line 575
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 568
+#line 576
     await testRunner.WhenAsync("I translate the bracketed element string to a Digital Link", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 569
+#line 577
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1001,7 +1009,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string for medicine pack batch and unique identifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 599
+#line 607
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1011,13 +1019,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 600
+#line 608
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 601
+#line 609
     await testRunner.WhenAsync("I translate the element string to a Digital Link", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 602
+#line 610
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1061,7 +1069,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string with short names for medicine pack batch" +
                     " and unique identifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 631
+#line 639
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1071,13 +1079,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 632
+#line 640
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 633
+#line 641
     await testRunner.WhenAsync("I translate the bracketed element string to a Digital Link with short text", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 634
+#line 642
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1121,7 +1129,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string with short names for medicine pack batch and uniqu" +
                     "e identifiers.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 663
+#line 671
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1131,13 +1139,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 664
+#line 672
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 665
+#line 673
     await testRunner.WhenAsync("I translate the element string to a Digital Link with short text", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 666
+#line 674
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1178,7 +1186,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string with a URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 695
+#line 703
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1188,13 +1196,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 696
+#line 704
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 697
+#line 705
     await testRunner.WhenAsync("I translate the bracketed element string to a Digital Link with a URI stem", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 698
+#line 706
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1235,7 +1243,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string with a URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 727
+#line 735
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1245,13 +1253,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 728
+#line 736
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 729
+#line 737
     await testRunner.WhenAsync("I translate the element string to a Digital Link with a URI stem", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 730
+#line 738
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1310,7 +1318,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string with short names and a URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 759
+#line 767
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1320,14 +1328,14 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 760
+#line 768
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 761
+#line 769
     await testRunner.WhenAsync("I translate the bracketed element string to a Digital Link with short text and a " +
                         "URI stem", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 762
+#line 770
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1386,7 +1394,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string with short names and a URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 791
+#line 799
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1396,13 +1404,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 792
+#line 800
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 793
+#line 801
     await testRunner.WhenAsync("I translate the element string to a Digital Link with short text and a URI stem", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 794
+#line 802
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1425,7 +1433,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("uriStem", uriStem);
             argumentsOfScenario.Add("elementString", elementString);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string with short names and invalid URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 823
+#line 831
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1435,13 +1443,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 824
+#line 832
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 825
+#line 833
     await testRunner.WhenAsync(string.Format("I translate the element string to a Digital Link with a URI stem set to {0}", uriStem), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 826
+#line 834
  await testRunner.ThenAsync(string.Format("an exception with message \"SYNTAX ERROR: The Digital Link URI stem \'{0}\' is inval" +
                             "id.\" is thrown", uriStem), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
@@ -1465,7 +1473,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("uriStem", uriStem);
             argumentsOfScenario.Add("elementString", elementString);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string with short names and invalid URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 837
+#line 845
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1475,13 +1483,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 838
+#line 846
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 839
+#line 847
     await testRunner.WhenAsync(string.Format("I translate the element string to a Digital Link with a URI stem set to {0}", uriStem), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 840
+#line 848
  await testRunner.ThenAsync(string.Format("an exception with message \"SYNTAX ERROR: The Digital Link URI stem \'{0}\' is inval" +
                             "id.\" is thrown", uriStem), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
@@ -1508,7 +1516,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid bracketed GS1 element string with valid URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 852
+#line 860
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1518,13 +1526,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 853
+#line 861
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the bracketed GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 854
+#line 862
     await testRunner.WhenAsync(string.Format("I translate the element string to a Digital Link with a URI stem set to {0}", uriStem), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 855
+#line 863
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -1550,7 +1558,7 @@ this.ScenarioInitialize(scenarioInfo);
             argumentsOfScenario.Add("elementString", elementString);
             argumentsOfScenario.Add("digitalLink", digitalLink);
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Parse valid GS1 element string with valid URI stem.", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 866
+#line 874
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -1560,13 +1568,13 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 867
+#line 875
     await testRunner.GivenAsync(string.Format("I want to create a Digital Link for the GS1 element string \"{0}\"", elementString), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 868
+#line 876
     await testRunner.WhenAsync(string.Format("I translate the element string to a Digital Link with a URI stem set to {0}", uriStem), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 869
+#line 877
     await testRunner.ThenAsync(string.Format("the Digital Link should be \"{0}\"", digitalLink), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

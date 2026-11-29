@@ -1,15 +1,15 @@
-﻿Feature: DecompressGs1DigitalLink
+Feature: DecompressGs1DigitalLink
 
 A short summary of the feature
 
 Scenario Outline: Decompress a compressed Digital Link
     Given I have a compressed Digital Link "<compressedDigitalLink>"
     When I decompress the compressed Digital Link
-    Then the decompressed Digital Link should be "<expectedDigitalLink>"
+	Then the decompressed Digital Link should be "<expectedDigitalLink>"
 
-    Examples:
+	Examples:
 	  | compressedDigitalLink                                           | expectedDigitalLink                                                                  |
-	  | https://id.gs1.org/I1j3FSNWcOGeFywaR5CZmSmWQ9a1EOwA             | https://id.gs1.org/253/3060077601309                                                 |
+	  | https://id.gs1.org/I1j3FSNWcOGeFywaR5CZmSmWQ9a1EOwA             | https://id.gs1.org/253/3060077601309?235=8TFV883a904GH%263                             |
 	  | https://id.gs1.org/AN2yxDhfaiaw                                 | https://id.gs1.org/00/998440410914660971                                             |
 	  | https://id.gs1.org/AQnYUc1gmg                                   | https://id.gs1.org/01/05412345000013                                                 |
 	  | https://id.gs1.org/AQnYUc1gmiCNV4JG                             | https://id.gs1.org/01/05412345000013/10/ABC123                                       |
